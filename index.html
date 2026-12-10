@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeMatch: see how well your resume fits a job</title>
+  <meta name="description" content="Paste your resume and a job description to see your keyword match, what's missing, and how to improve. Free, private, runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="band">
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="ResumeMatch home">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff" opacity=".18"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ResumeMatch
+      </a>
+      <nav class="nav-right">
+        <a href="#how">How it works</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+      </nav>
+    </header>
+    <section class="hero" id="top">
+      <h1>Find out if your resume fits the job before you apply</h1>
+      <p>Paste your resume and a job posting. In seconds you get a match score, the keywords you're missing, and clear steps to improve.</p>
+      <ul class="pills">
+        <li>✓ Free, no sign-up</li><li>✓ Private: stays in your browser</li><li>✓ Instant results</li>
+      </ul>
+    </section>
+  </div>
+
+  <main>
+    <section class="tool card" aria-label="Resume matcher">
+      <div class="inputs">
+        <label class="field">
+          <span class="field-head"><b>Your resume</b><small id="resumeCount">0 words</small></span>
+          <textarea id="resume" rows="13" placeholder="Paste your resume here, or use the Upload button below…"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-head"><b>Job description</b><small id="jobCount">0 words</small></span>
+          <textarea id="job" rows="13" placeholder="Paste the full job posting…"></textarea>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="analyze" class="btn primary">Analyze my match</button>
+        <button id="upload" class="btn" type="button">📎 Upload resume (PDF)</button>
+        <input type="file" id="file" accept=".pdf,.txt" hidden>
+        <button id="sample" class="btn">Try sample text</button>
+        <button id="clear" class="btn ghost">Clear</button>
+        <span class="lock">🔒 Nothing is uploaded or stored</span>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="card score-card">
+        <div class="ring" id="ring" data-level="low">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" id="bar" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-text"><strong id="scoreNum">0</strong><small>% match</small></div>
+        </div>
+        <div class="score-info">
+          <h2 id="verdict"></h2>
+          <p id="summary"></p>
+          <button id="copy" class="btn">Copy report</button>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="card"><h3>Matched keywords <span class="count" id="matchedCount"></span></h3><div id="matched" class="chips good"></div></div>
+        <div class="card"><h3>Missing keywords <span class="count" id="missingCount"></span></h3><div id="missing" class="chips bad"></div></div>
+      </div>
+      <div class="card"><h3>Five ways to improve</h3><ol id="tips" class="tips"></ol></div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Paste</b><span>Add your resume text and the job description you're targeting.</span></li>
+        <li><b>Compare</b><span>ResumeMatch pulls out the skills the job asks for and checks your resume for each one.</span></li>
+        <li><b>Improve</b><span>Add the missing keywords you genuinely have, then run it again to watch your score rise.</span></li>
+      </ol>
+      <p class="note">This is a keyword guide, not a real applicant tracking system. Only add skills you actually have.</p>
+    </section>
+  </main>
+
+  <footer class="foot">ResumeMatch · Built with HTML, CSS and JavaScript · No tracking, no backend</footer>
+  <script src="script.js"></script>
+</body>
+</html>
